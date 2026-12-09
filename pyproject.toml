@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "training-model-patch-loader-validator"
+version = "1.0.0"
+description = "Atomic base/incremental-patch model shard loading, mmap reference lifecycle and multi-node acceptance validator"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[tool.setuptools]
+packages = ["model_patch_loader"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"

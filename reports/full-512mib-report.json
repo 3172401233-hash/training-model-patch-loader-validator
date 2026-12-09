@@ -1,0 +1,3034 @@
+{
+  "checks": [
+    {
+      "detail": {
+        "base_model_size_bytes": 536870912,
+        "patch_shard_count": 3,
+        "root": "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster",
+        "shard_count": 8,
+        "shard_size_bytes": 67108864,
+        "source_bytes": 738197504
+      },
+      "name": "real_file_fixture_created",
+      "ok": true
+    },
+    {
+      "detail": {
+        "max_load_seconds": 0.518985,
+        "max_memory_ratio": 0.9981,
+        "max_peak_rss_bytes": 535859200,
+        "node_count": 8,
+        "observed_fingerprints": [
+          "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989"
+        ],
+        "violations": {
+          "invalid": 0,
+          "latency": 0,
+          "memory": 0,
+          "mixed": 0
+        }
+      },
+      "name": "v1_all_nodes_load_exact_complete_set",
+      "ok": true
+    },
+    {
+      "detail": {
+        "max_load_seconds": 0.354795,
+        "max_memory_ratio": 1.0431,
+        "max_peak_rss_bytes": 559992832,
+        "node_count": 8,
+        "observed_fingerprints": [
+          "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44"
+        ],
+        "violations": {
+          "invalid": 0,
+          "latency": 0,
+          "memory": 0,
+          "mixed": 0
+        }
+      },
+      "name": "v2_patch_all_nodes_load_exact_complete_set",
+      "ok": true
+    },
+    {
+      "detail": {
+        "max_load_seconds": 0.360961,
+        "max_memory_ratio": 1.0431,
+        "max_peak_rss_bytes": 560025600,
+        "node_count": 8,
+        "observed_fingerprints": [
+          "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+          "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44"
+        ],
+        "violations": {
+          "invalid": 0,
+          "latency": 0,
+          "memory": 0,
+          "mixed": 0
+        }
+      },
+      "name": "atomic_pointer_race_zero_mixed_or_wrong_set",
+      "ok": true
+    },
+    {
+      "detail": {
+        "assessment": {
+          "drifted_from_old": [
+            "shard-00",
+            "shard-01"
+          ],
+          "loaded_fingerprint": "f2dfef16ca2c87a3bc112e9a6d7fb335d1f5d9ac85496424692ad3324d402eb5",
+          "mixed": true,
+          "new_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+          "new_matches": [
+            "shard-00",
+            "shard-01",
+            "shard-03",
+            "shard-04",
+            "shard-05",
+            "shard-06",
+            "shard-07"
+          ],
+          "old_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+          "old_matches": [
+            "shard-02",
+            "shard-03",
+            "shard-04",
+            "shard-05",
+            "shard-06",
+            "shard-07"
+          ],
+          "partial_switch": true,
+          "reason": "PARTIAL_POINTER_SWITCH",
+          "status": "partial-mixed",
+          "unknown_shards": [],
+          "unvalidated_shards": [
+            "shard-00",
+            "shard-01"
+          ]
+        },
+        "real_mmap_files": true,
+        "setup": {
+          "left_on_base": [
+            "shard-02"
+          ],
+          "partially_switched": [
+            "shard-00",
+            "shard-01"
+          ],
+          "patch_targets": [
+            "shard-00",
+            "shard-01",
+            "shard-02"
+          ]
+        }
+      },
+      "name": "legacy_partial_switch_is_detected_as_mixed",
+      "ok": true
+    },
+    {
+      "detail": {
+        "code": "bundle_incomplete",
+        "issues": [
+          "missing shards: shard-07"
+        ],
+        "rejected": true
+      },
+      "name": "incomplete_unverified_candidate_fails_closed",
+      "ok": true
+    },
+    {
+      "detail": {
+        "closed_paths": [
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612"
+        ],
+        "remaining": []
+      },
+      "name": "rolled_back_patch_mappings_disappear_after_release",
+      "ok": true
+    }
+  ],
+  "config": {
+    "barrier_timeout_s": 30.0,
+    "base_size_bytes": 536870912,
+    "clean_workdir": true,
+    "enforce_resource_gates": true,
+    "memory_ratio": 1.2,
+    "model_name": "training-model",
+    "nodes": 8,
+    "patch_shards": 3,
+    "process_timeout_s": 90.0,
+    "profile": "full",
+    "race_iterations": 4,
+    "report_path": "artifacts/full-report.json",
+    "shard_bytes": 67108864,
+    "shard_count": 8,
+    "shard_mib": 64,
+    "timeout_s": 10.0,
+    "workdir": ".acceptance-work/full-512"
+  },
+  "environment": {
+    "cpu_count": 16,
+    "cwd": "/home/ziyou/feedback/uid72941",
+    "executable": "/usr/bin/python3",
+    "memory_total_bytes": 7935496192,
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "finished_at": "2026-12-09T05:20:18.758294+00:00",
+  "gates": {
+    "acceptance_executed": true,
+    "complete_consistent_sets_only": true,
+    "incomplete_candidate_rejected": true,
+    "legacy_failure_detected": true,
+    "load_latency_within_10s": true,
+    "old_mmap_released_after_refs": true,
+    "peak_memory_within_1_2x_old_model": true,
+    "zero_mixed_and_wrong_version_switches": true
+  },
+  "generated_at": "2026-12-09T05:20:08.615827+00:00",
+  "job_uid": "72941",
+  "metrics": {
+    "concurrent_nodes_per_wave": 8,
+    "elapsed_seconds": 10.142,
+    "max_load_seconds": 0.518985,
+    "max_memory_ratio": 1.0431,
+    "max_peak_rss_bytes": 560025600,
+    "memory_ratio_limit": 1.2,
+    "old_model_size_bytes": 536870912,
+    "real_shard_bytes_total": 536870912,
+    "timeout_seconds": 10.0
+  },
+  "ok": true,
+  "scenarios": {
+    "incomplete_candidate": {
+      "code": "bundle_incomplete",
+      "issues": [
+        "missing shards: shard-07"
+      ],
+      "rejected": true
+    },
+    "legacy_negative_control": {
+      "assessment": {
+        "drifted_from_old": [
+          "shard-00",
+          "shard-01"
+        ],
+        "loaded_fingerprint": "f2dfef16ca2c87a3bc112e9a6d7fb335d1f5d9ac85496424692ad3324d402eb5",
+        "mixed": true,
+        "new_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+        "new_matches": [
+          "shard-00",
+          "shard-01",
+          "shard-03",
+          "shard-04",
+          "shard-05",
+          "shard-06",
+          "shard-07"
+        ],
+        "old_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+        "old_matches": [
+          "shard-02",
+          "shard-03",
+          "shard-04",
+          "shard-05",
+          "shard-06",
+          "shard-07"
+        ],
+        "partial_switch": true,
+        "reason": "PARTIAL_POINTER_SWITCH",
+        "status": "partial-mixed",
+        "unknown_shards": [],
+        "unvalidated_shards": [
+          "shard-00",
+          "shard-01"
+        ]
+      },
+      "setup": {
+        "left_on_base": [
+          "shard-02"
+        ],
+        "partially_switched": [
+          "shard-00",
+          "shard-01"
+        ],
+        "patch_targets": [
+          "shard-00",
+          "shard-01",
+          "shard-02"
+        ]
+      }
+    },
+    "mmap_rollback_lifecycle": {
+      "maps_present_while_held": {
+        "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612": true,
+        "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef": true,
+        "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59": true
+      },
+      "ok": true,
+      "ready": {
+        "generation_id": "bundle-v2-patch",
+        "load_seconds": 0.298861,
+        "mapped_digests": [
+          "33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+          "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+          "71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+          "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+          "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+          "9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+          "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+          "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a"
+        ],
+        "mapped_paths": [
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a"
+        ],
+        "node_id": "mmap-holder",
+        "ok": true,
+        "peak_rss_bytes": 559833088,
+        "pid": 121005,
+        "type": "ready",
+        "version": "v2-patch"
+      },
+      "released": {
+        "closed_digests": [
+          "71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+          "9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+          "33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612"
+        ],
+        "closed_paths": [
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+          "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612"
+        ],
+        "maps_path_count": 24,
+        "ok": true,
+        "pid": 121005,
+        "remaining_retired_paths": [],
+        "type": "released"
+      },
+      "retired_paths": [
+        "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+        "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+        "/home/ziyou/feedback/uid72941/.acceptance-work/full-512/cluster/store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612"
+      ],
+      "rollback_generation": "bundle-v1-base"
+    },
+    "pointer_switch_race": {
+      "evaluation": {
+        "max_load_seconds": 0.360961,
+        "max_memory_ratio": 1.0431,
+        "max_peak_rss_bytes": 560025600,
+        "node_count": 8,
+        "observed_fingerprints": [
+          "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+          "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44"
+        ],
+        "violations": {
+          "invalid": 0,
+          "latency": 0,
+          "memory": 0,
+          "mixed": 0
+        }
+      },
+      "reports": [
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.336123,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "pointer-race-00",
+            "ok": true,
+            "peak_rss_bytes": 559906816,
+            "pid": 120996,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.348508,
+              "mixed": false,
+              "peak_rss_bytes": 559828992,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 1,
+              "load_seconds": 0.349249,
+              "mixed": false,
+              "peak_rss_bytes": 559828992,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            },
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 2,
+              "load_seconds": 0.339781,
+              "mixed": false,
+              "peak_rss_bytes": 559828992,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 3,
+              "load_seconds": 0.336123,
+              "mixed": false,
+              "peak_rss_bytes": 559906816,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.349249,
+          "node_id": "pointer-race-00",
+          "ok": true,
+          "peak_rss_bytes": 559906816,
+          "pid": 120996
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.340021,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "pointer-race-01",
+            "ok": true,
+            "peak_rss_bytes": 559947776,
+            "pid": 120997,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.347782,
+              "mixed": false,
+              "peak_rss_bytes": 559947776,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 1,
+              "load_seconds": 0.348146,
+              "mixed": false,
+              "peak_rss_bytes": 559947776,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            },
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 2,
+              "load_seconds": 0.347904,
+              "mixed": false,
+              "peak_rss_bytes": 559947776,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 3,
+              "load_seconds": 0.340021,
+              "mixed": false,
+              "peak_rss_bytes": 559947776,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.348146,
+          "node_id": "pointer-race-01",
+          "ok": true,
+          "peak_rss_bytes": 559947776,
+          "pid": 120997
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.335296,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "pointer-race-02",
+            "ok": true,
+            "peak_rss_bytes": 559968256,
+            "pid": 120998,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.354668,
+              "mixed": false,
+              "peak_rss_bytes": 559968256,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 1,
+              "load_seconds": 0.342578,
+              "mixed": false,
+              "peak_rss_bytes": 559968256,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            },
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 2,
+              "load_seconds": 0.341435,
+              "mixed": false,
+              "peak_rss_bytes": 559968256,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 3,
+              "load_seconds": 0.335296,
+              "mixed": false,
+              "peak_rss_bytes": 559968256,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.354668,
+          "node_id": "pointer-race-02",
+          "ok": true,
+          "peak_rss_bytes": 559968256,
+          "pid": 120998
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.338529,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "pointer-race-03",
+            "ok": true,
+            "peak_rss_bytes": 559980544,
+            "pid": 120999,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.352144,
+              "mixed": false,
+              "peak_rss_bytes": 559980544,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 1,
+              "load_seconds": 0.343717,
+              "mixed": false,
+              "peak_rss_bytes": 559980544,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            },
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 2,
+              "load_seconds": 0.340347,
+              "mixed": false,
+              "peak_rss_bytes": 559980544,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 3,
+              "load_seconds": 0.338529,
+              "mixed": false,
+              "peak_rss_bytes": 559980544,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.352144,
+          "node_id": "pointer-race-03",
+          "ok": true,
+          "peak_rss_bytes": 559980544,
+          "pid": 120999
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.338794,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "pointer-race-04",
+            "ok": true,
+            "peak_rss_bytes": 559955968,
+            "pid": 121000,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.351192,
+              "mixed": false,
+              "peak_rss_bytes": 559955968,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 1,
+              "load_seconds": 0.344998,
+              "mixed": false,
+              "peak_rss_bytes": 559955968,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            },
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 2,
+              "load_seconds": 0.343889,
+              "mixed": false,
+              "peak_rss_bytes": 559955968,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 3,
+              "load_seconds": 0.338794,
+              "mixed": false,
+              "peak_rss_bytes": 559955968,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.351192,
+          "node_id": "pointer-race-04",
+          "ok": true,
+          "peak_rss_bytes": 559955968,
+          "pid": 121000
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.338757,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "pointer-race-05",
+            "ok": true,
+            "peak_rss_bytes": 559910912,
+            "pid": 121001,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.354304,
+              "mixed": false,
+              "peak_rss_bytes": 559910912,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 1,
+              "load_seconds": 0.344069,
+              "mixed": false,
+              "peak_rss_bytes": 559910912,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            },
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 2,
+              "load_seconds": 0.346519,
+              "mixed": false,
+              "peak_rss_bytes": 559910912,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 3,
+              "load_seconds": 0.338757,
+              "mixed": false,
+              "peak_rss_bytes": 559910912,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.354304,
+          "node_id": "pointer-race-05",
+          "ok": true,
+          "peak_rss_bytes": 559910912,
+          "pid": 121001
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.336935,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "pointer-race-06",
+            "ok": true,
+            "peak_rss_bytes": 560025600,
+            "pid": 121002,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.360961,
+              "mixed": false,
+              "peak_rss_bytes": 560025600,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 1,
+              "load_seconds": 0.346589,
+              "mixed": false,
+              "peak_rss_bytes": 560025600,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            },
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 2,
+              "load_seconds": 0.345838,
+              "mixed": false,
+              "peak_rss_bytes": 560025600,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 3,
+              "load_seconds": 0.336935,
+              "mixed": false,
+              "peak_rss_bytes": 560025600,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.360961,
+          "node_id": "pointer-race-06",
+          "ok": true,
+          "peak_rss_bytes": 560025600,
+          "pid": 121002
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.337677,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "pointer-race-07",
+            "ok": true,
+            "peak_rss_bytes": 559923200,
+            "pid": 121003,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.352098,
+              "mixed": false,
+              "peak_rss_bytes": 559923200,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 1,
+              "load_seconds": 0.344125,
+              "mixed": false,
+              "peak_rss_bytes": 559923200,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            },
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 2,
+              "load_seconds": 0.345483,
+              "mixed": false,
+              "peak_rss_bytes": 559923200,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            },
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 3,
+              "load_seconds": 0.337677,
+              "mixed": false,
+              "peak_rss_bytes": 559923200,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.352098,
+          "node_id": "pointer-race-07",
+          "ok": true,
+          "peak_rss_bytes": 559923200,
+          "pid": 121003
+        }
+      ]
+    },
+    "v1_concurrent": {
+      "evaluation": {
+        "max_load_seconds": 0.518985,
+        "max_memory_ratio": 0.9981,
+        "max_peak_rss_bytes": 535859200,
+        "node_count": 8,
+        "observed_fingerprints": [
+          "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989"
+        ],
+        "violations": {
+          "invalid": 0,
+          "latency": 0,
+          "memory": 0,
+          "mixed": 0
+        }
+      },
+      "reports": [
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.509785,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v1-current-00",
+            "ok": true,
+            "peak_rss_bytes": 535859200,
+            "pid": 120980,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 0,
+              "load_seconds": 0.509785,
+              "mixed": false,
+              "peak_rss_bytes": 535859200,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.509785,
+          "node_id": "v1-current-00",
+          "ok": true,
+          "peak_rss_bytes": 535859200,
+          "pid": 120980
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.517765,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v1-current-01",
+            "ok": true,
+            "peak_rss_bytes": 534790144,
+            "pid": 120981,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 0,
+              "load_seconds": 0.517765,
+              "mixed": false,
+              "peak_rss_bytes": 534790144,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.517765,
+          "node_id": "v1-current-01",
+          "ok": true,
+          "peak_rss_bytes": 534790144,
+          "pid": 120981
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.50835,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v1-current-02",
+            "ok": true,
+            "peak_rss_bytes": 535740416,
+            "pid": 120982,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 0,
+              "load_seconds": 0.50835,
+              "mixed": false,
+              "peak_rss_bytes": 535740416,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.50835,
+          "node_id": "v1-current-02",
+          "ok": true,
+          "peak_rss_bytes": 535740416,
+          "pid": 120982
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.512701,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v1-current-03",
+            "ok": true,
+            "peak_rss_bytes": 535777280,
+            "pid": 120983,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 0,
+              "load_seconds": 0.512701,
+              "mixed": false,
+              "peak_rss_bytes": 535777280,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.512701,
+          "node_id": "v1-current-03",
+          "ok": true,
+          "peak_rss_bytes": 535777280,
+          "pid": 120983
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.511735,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v1-current-04",
+            "ok": true,
+            "peak_rss_bytes": 535830528,
+            "pid": 120984,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 0,
+              "load_seconds": 0.511735,
+              "mixed": false,
+              "peak_rss_bytes": 535830528,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.511735,
+          "node_id": "v1-current-04",
+          "ok": true,
+          "peak_rss_bytes": 535830528,
+          "pid": 120984
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.518985,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v1-current-05",
+            "ok": true,
+            "peak_rss_bytes": 534786048,
+            "pid": 120985,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 0,
+              "load_seconds": 0.518985,
+              "mixed": false,
+              "peak_rss_bytes": 534786048,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.518985,
+          "node_id": "v1-current-05",
+          "ok": true,
+          "peak_rss_bytes": 534786048,
+          "pid": 120985
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.502657,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v1-current-06",
+            "ok": true,
+            "peak_rss_bytes": 535810048,
+            "pid": 120986,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 0,
+              "load_seconds": 0.502657,
+              "mixed": false,
+              "peak_rss_bytes": 535810048,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.502657,
+          "node_id": "v1-current-06",
+          "ok": true,
+          "peak_rss_bytes": 535810048,
+          "pid": 120986
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+            "complete": true,
+            "generation_id": "bundle-v1-base",
+            "load_seconds": 0.513094,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v1-current-07",
+            "ok": true,
+            "peak_rss_bytes": 534749184,
+            "pid": 120987,
+            "shard_count": 8,
+            "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+            "shards": [
+              {
+                "digest": "c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "object_path": "store/objects/c0/c09ff000504dd464f847da6cd45efec644f92d175d7155db031cbf1240a0cbb6",
+                "role": "base",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "object_path": "store/objects/6a/6a3551fd23b420f5546cead465fa2c60b01494178902a14499c1df6bc70ae052",
+                "role": "base",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "object_path": "store/objects/dc/dc00c61285e1e71de7675728c7a839f0e7f6c3432b95ff7660719a7903718761",
+                "role": "base",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v1-base"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "821b2915731f26e5862dba5b4bc07476fd9430de7a17396558e7da27321f2989",
+              "complete": true,
+              "generation_id": "bundle-v1-base",
+              "index": 0,
+              "load_seconds": 0.513094,
+              "mixed": false,
+              "peak_rss_bytes": 534749184,
+              "shard_count": 8,
+              "shard_set_fingerprint": "ca16b2f131107cb90f744d7e40801bb97385166e634f102c7d0f6e10682b9b8c",
+              "total_bytes": 536870912,
+              "version": "v1-base"
+            }
+          ],
+          "max_load_seconds": 0.513094,
+          "node_id": "v1-current-07",
+          "ok": true,
+          "peak_rss_bytes": 534749184,
+          "pid": 120987
+        }
+      ]
+    },
+    "v2_patch_concurrent": {
+      "evaluation": {
+        "max_load_seconds": 0.354795,
+        "max_memory_ratio": 1.0431,
+        "max_peak_rss_bytes": 559992832,
+        "node_count": 8,
+        "observed_fingerprints": [
+          "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44"
+        ],
+        "violations": {
+          "invalid": 0,
+          "latency": 0,
+          "memory": 0,
+          "mixed": 0
+        }
+      },
+      "reports": [
+        {
+          "final": {
+            "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+            "complete": true,
+            "generation_id": "bundle-v2-patch",
+            "load_seconds": 0.341237,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v2-patch-current-00",
+            "ok": true,
+            "peak_rss_bytes": 559960064,
+            "pid": 120988,
+            "shard_count": 8,
+            "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+            "shards": [
+              {
+                "digest": "71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "object_path": "store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "role": "patch",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "object_path": "store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "role": "patch",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "object_path": "store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "role": "patch",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v2-patch"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.341237,
+              "mixed": false,
+              "peak_rss_bytes": 559960064,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            }
+          ],
+          "max_load_seconds": 0.341237,
+          "node_id": "v2-patch-current-00",
+          "ok": true,
+          "peak_rss_bytes": 559960064,
+          "pid": 120988
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+            "complete": true,
+            "generation_id": "bundle-v2-patch",
+            "load_seconds": 0.346774,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v2-patch-current-01",
+            "ok": true,
+            "peak_rss_bytes": 559955968,
+            "pid": 120989,
+            "shard_count": 8,
+            "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+            "shards": [
+              {
+                "digest": "71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "object_path": "store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "role": "patch",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "object_path": "store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "role": "patch",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "object_path": "store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "role": "patch",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v2-patch"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.346774,
+              "mixed": false,
+              "peak_rss_bytes": 559955968,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            }
+          ],
+          "max_load_seconds": 0.346774,
+          "node_id": "v2-patch-current-01",
+          "ok": true,
+          "peak_rss_bytes": 559955968,
+          "pid": 120989
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+            "complete": true,
+            "generation_id": "bundle-v2-patch",
+            "load_seconds": 0.349712,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v2-patch-current-02",
+            "ok": true,
+            "peak_rss_bytes": 559988736,
+            "pid": 120990,
+            "shard_count": 8,
+            "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+            "shards": [
+              {
+                "digest": "71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "object_path": "store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "role": "patch",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "object_path": "store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "role": "patch",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "object_path": "store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "role": "patch",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v2-patch"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.349712,
+              "mixed": false,
+              "peak_rss_bytes": 559988736,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            }
+          ],
+          "max_load_seconds": 0.349712,
+          "node_id": "v2-patch-current-02",
+          "ok": true,
+          "peak_rss_bytes": 559988736,
+          "pid": 120990
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+            "complete": true,
+            "generation_id": "bundle-v2-patch",
+            "load_seconds": 0.342467,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v2-patch-current-03",
+            "ok": true,
+            "peak_rss_bytes": 559992832,
+            "pid": 120991,
+            "shard_count": 8,
+            "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+            "shards": [
+              {
+                "digest": "71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "object_path": "store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "role": "patch",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "object_path": "store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "role": "patch",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "object_path": "store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "role": "patch",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v2-patch"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.342467,
+              "mixed": false,
+              "peak_rss_bytes": 559992832,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            }
+          ],
+          "max_load_seconds": 0.342467,
+          "node_id": "v2-patch-current-03",
+          "ok": true,
+          "peak_rss_bytes": 559992832,
+          "pid": 120991
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+            "complete": true,
+            "generation_id": "bundle-v2-patch",
+            "load_seconds": 0.354795,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v2-patch-current-04",
+            "ok": true,
+            "peak_rss_bytes": 559968256,
+            "pid": 120992,
+            "shard_count": 8,
+            "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+            "shards": [
+              {
+                "digest": "71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "object_path": "store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "role": "patch",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "object_path": "store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "role": "patch",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "object_path": "store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "role": "patch",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v2-patch"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.354795,
+              "mixed": false,
+              "peak_rss_bytes": 559968256,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            }
+          ],
+          "max_load_seconds": 0.354795,
+          "node_id": "v2-patch-current-04",
+          "ok": true,
+          "peak_rss_bytes": 559968256,
+          "pid": 120992
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+            "complete": true,
+            "generation_id": "bundle-v2-patch",
+            "load_seconds": 0.348255,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v2-patch-current-05",
+            "ok": true,
+            "peak_rss_bytes": 559972352,
+            "pid": 120993,
+            "shard_count": 8,
+            "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+            "shards": [
+              {
+                "digest": "71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "object_path": "store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "role": "patch",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "object_path": "store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "role": "patch",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "object_path": "store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "role": "patch",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v2-patch"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.348255,
+              "mixed": false,
+              "peak_rss_bytes": 559972352,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            }
+          ],
+          "max_load_seconds": 0.348255,
+          "node_id": "v2-patch-current-05",
+          "ok": true,
+          "peak_rss_bytes": 559972352,
+          "pid": 120993
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+            "complete": true,
+            "generation_id": "bundle-v2-patch",
+            "load_seconds": 0.34684,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v2-patch-current-06",
+            "ok": true,
+            "peak_rss_bytes": 559869952,
+            "pid": 120994,
+            "shard_count": 8,
+            "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+            "shards": [
+              {
+                "digest": "71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "object_path": "store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "role": "patch",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "object_path": "store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "role": "patch",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "object_path": "store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "role": "patch",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v2-patch"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.34684,
+              "mixed": false,
+              "peak_rss_bytes": 559869952,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            }
+          ],
+          "max_load_seconds": 0.34684,
+          "node_id": "v2-patch-current-06",
+          "ok": true,
+          "peak_rss_bytes": 559869952,
+          "pid": 120994
+        },
+        {
+          "final": {
+            "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+            "complete": true,
+            "generation_id": "bundle-v2-patch",
+            "load_seconds": 0.344508,
+            "mixed": false,
+            "model": "training-model",
+            "node_id": "v2-patch-current-07",
+            "ok": true,
+            "peak_rss_bytes": 559906816,
+            "pid": 120995,
+            "shard_count": 8,
+            "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+            "shards": [
+              {
+                "digest": "71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "object_path": "store/objects/71/71b3018bb877c085ed55cd01a047dff317f705dbba5fd72cb09aaff83a8bc3ef",
+                "role": "patch",
+                "shard_id": "shard-00",
+                "size": 67108864
+              },
+              {
+                "digest": "9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "object_path": "store/objects/95/9555686c239dc10f674195aa356b2547dae022627b3f0c76df99fdcf42dfae59",
+                "role": "patch",
+                "shard_id": "shard-01",
+                "size": 67108864
+              },
+              {
+                "digest": "33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "object_path": "store/objects/33/33d98fff233517a7fbbaf854fa4fd02b370d3e8078e2a49a6f214e061eb79612",
+                "role": "patch",
+                "shard_id": "shard-02",
+                "size": 67108864
+              },
+              {
+                "digest": "69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "object_path": "store/objects/69/69fd84f620252b304cd786af4dd1bc93503f010b01613c1eb2310378b2399ea6",
+                "role": "base",
+                "shard_id": "shard-03",
+                "size": 67108864
+              },
+              {
+                "digest": "c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "object_path": "store/objects/c6/c6a7747133c01419a2b2e6d518bc4bc26bd3e4ddf6fec338cfa5fe4f4d93094a",
+                "role": "base",
+                "shard_id": "shard-04",
+                "size": 67108864
+              },
+              {
+                "digest": "86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "object_path": "store/objects/86/86510e65dcb2e9a7be26dff910e0718c25fb6b6d9552683ca08ac492ad315c6a",
+                "role": "base",
+                "shard_id": "shard-05",
+                "size": 67108864
+              },
+              {
+                "digest": "bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "object_path": "store/objects/bc/bc28142a30d6e5e120299f8bd16d48316ef09f5e3b737c6732c0b95157773517",
+                "role": "base",
+                "shard_id": "shard-06",
+                "size": 67108864
+              },
+              {
+                "digest": "823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "object_path": "store/objects/82/823f42be05faa01fb9a9fd9d577174ce07bde16c856959f1ab74a9e822b1ec5e",
+                "role": "base",
+                "shard_id": "shard-07",
+                "size": 67108864
+              }
+            ],
+            "total_bytes": 536870912,
+            "verified_mmap": true,
+            "version": "v2-patch"
+          },
+          "iterations": [
+            {
+              "bundle_fingerprint": "ad74b0e6a0898944c222662bfad609ead59c8a9f94ad8a030161e107ca245c44",
+              "complete": true,
+              "generation_id": "bundle-v2-patch",
+              "index": 0,
+              "load_seconds": 0.344508,
+              "mixed": false,
+              "peak_rss_bytes": 559906816,
+              "shard_count": 8,
+              "shard_set_fingerprint": "0ac3b06e63faedfe602b228c75bb688e004d83039c70e19709b8c87a93afe9fb",
+              "total_bytes": 536870912,
+              "version": "v2-patch"
+            }
+          ],
+          "max_load_seconds": 0.344508,
+          "node_id": "v2-patch-current-07",
+          "ok": true,
+          "peak_rss_bytes": 559906816,
+          "pid": 120995
+        }
+      ]
+    }
+  },
+  "schema": "model-patch-loader-acceptance/v1",
+  "violations": {
+    "incomplete_candidate_accepted": 0,
+    "invalid": 0,
+    "latency": 0,
+    "legacy_negative_mixed_detected": 1,
+    "memory": 0,
+    "mixed": 0,
+    "mmap_leak_after_release": 0
+  }
+}
